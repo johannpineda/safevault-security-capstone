@@ -1,0 +1,21 @@
+using System.ComponentModel.DataAnnotations;
+
+namespace SafeVault.Api.Models;
+
+public class RegisterRequest
+{
+    [Required]
+    [StringLength(50, MinimumLength = 3)]
+    [RegularExpression(@"^[a-zA-Z0-9._-]+$", ErrorMessage = "Username contains invalid characters.")]
+    public string Username { get; set; } = string.Empty;
+
+    [Required]
+    [EmailAddress]
+    [StringLength(200)]
+    public string Email { get; set; } = string.Empty;
+
+    [Required]
+    [MinLength(12)]
+    [MaxLength(128)]
+    public string Password { get; set; } = string.Empty;
+}
